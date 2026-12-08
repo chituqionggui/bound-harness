@@ -1,0 +1,43 @@
+name: Windows regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check syntax, fixtures and vendor integrity
+        run: |
+          ./tests/Check-Release.ps1
+      - name: Run controller regression suite
+        run: |
+          $suites = Get-ChildItem ./tests -Filter '*.test.cjs' | ForEach-Object FullName
+          node --test --test-reporter=tap @suites
+      - name: Run process supervision regressions
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'bound-harness-tests'
+          pwsh -NoProfile -NonInteractive -File ./tests/process-creation-exclusion.ps1 -OutputRoot $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -NonInteractive -File ./tests/process-lifecycle.ps1 -OutputRoot $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -NonInteractive -File ./tests/review-regression.ps1

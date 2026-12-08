@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "verificationOnly": true,
+  "sourceRoot": "../source-project",
+  "projectRoot": "../candidate-workspace",
+  "controlRoot": "../batch-control",
+  "runtime": "../batch-runtime",
+  "scopeSource": "./scope.md",
+  "files": [
+    ".planning/REQUIREMENTS.md",
+    ".planning/PROJECT.md",
+    ".planning/ROADMAP.md",
+    ".planning/STATE.md",
+    ".planning/config.json",
+    ".planning/phases/01-quote/01-CONTEXT.md",
+    "src/quote.cjs",
+    "src/lines.cjs"
+  ],
+  "spec": ".planning/REQUIREMENTS.md",
+  "entry": "src/quote.cjs",
+  "adapter": "node-json",
+  "version": "REPLACE_WITH_NODE_VERSION",
+  "writePaths": [
+    "src/quote.cjs",
+    "src/lines.cjs"
+  ],
+  "promotePaths": [
+    "src/quote.cjs",
+    "src/lines.cjs"
+  ],
+  "protectedInputs": [
+    ".planning/PROJECT.md",
+    ".planning/config.json",
+    ".planning/phases/01-quote/01-CONTEXT.md"
+  ],
+  "units": [
+    {
+      "id": "plan",
+      "action": "plan",
+      "phase": "1",
+      "plans": [
+        "01-01",
+        "01-02"
+      ]
+    },
+    {
+      "id": "line",
+      "action": "execute",
+      "phase": "1",
+      "planId": "01-01",
+      "outputs": [
+        "src/lines.cjs"
+      ]
+    },
+    {
+      "id": "shipping",
+      "action": "execute",
+      "phase": "1",
+      "planId": "01-02",
+      "outputs": [
+        "src/quote.cjs"
+      ]
+    }
+  ],
+  "context": {
+    "schema": 1,
+    "requirements": {
+      "QTE-01": [
+        "plan",
+        "line"
+      ],
+      "QTE-02": [
+        "plan",
+        "shipping"
+      ]
+    },
+    "decisions": [
+      ".planning/phases/01-quote/01-CONTEXT.md"
+    ],
+    "interfaces": [
+      ".planning/PROJECT.md"
+    ]
+  },
+  "host": {
+    "node": "REPLACE_WITH_ABSOLUTE_NODE",
+    "pwsh": "REPLACE_WITH_ABSOLUTE_PWSH",
+    "codex": "REPLACE_WITH_ABSOLUTE_CODEX",
+    "gitDirectory": "REPLACE_WITH_ABSOLUTE_GITDIRECTORY"
+  },
+  "nativeRuntimePaths": [
+    ".gsd/.gitignore",
+    ".gsd/dispatch-isolation-sentinel.json"
+  ],
+  "cases": [
+    {
+      "id": "empty-order",
+      "input": {
+        "items": [],
+        "shipping": 0
+      },
+      "expected": {
+        "total": 0
+      }
+    },
+    {
+      "id": "mixed-shipping",
+      "input": {
+        "items": [
+          {
+            "qty": 2,
+            "cents": 51
+          }
+        ],
+        "shipping": 3
+      },
+      "expected": {
+        "total": 105
+      }
+    }
+  ]
+}

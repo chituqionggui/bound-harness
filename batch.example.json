@@ -1,0 +1,133 @@
+{
+  "schema": 2,
+  "verificationOnly": true,
+  "projectRoot": "../candidate-workspace",
+  "controlRoot": ".",
+  "approvalSource": "../recipe/scope.md",
+  "approvalSourceSha256": "REPLACE_WITH_SHA256",
+  "host": {
+    "runtime": "../batch-runtime",
+    "gitDirectory": "REPLACE_WITH_ABSOLUTE_GITDIRECTORY",
+    "node": "REPLACE_WITH_ABSOLUTE_NODE",
+    "nodeSha256": "REPLACE_WITH_SHA256",
+    "pwsh": "REPLACE_WITH_ABSOLUTE_PWSH",
+    "pwshSha256": "REPLACE_WITH_SHA256",
+    "codex": "REPLACE_WITH_ABSOLUTE_CODEX",
+    "codexSha256": "REPLACE_WITH_SHA256"
+  },
+  "remote": false,
+  "publish": false,
+  "allowLocalCommit": false,
+  "writePaths": [
+    "src/quote.cjs",
+    "src/lines.cjs"
+  ],
+  "units": [
+    {
+      "id": "plan",
+      "action": "plan",
+      "phase": "1",
+      "plans": [
+        "01-01",
+        "01-02"
+      ]
+    },
+    {
+      "id": "line",
+      "action": "execute",
+      "phase": "1",
+      "planId": "01-01",
+      "outputs": [
+        "src/lines.cjs"
+      ]
+    },
+    {
+      "id": "shipping",
+      "action": "execute",
+      "phase": "1",
+      "planId": "01-02",
+      "outputs": [
+        "src/quote.cjs"
+      ]
+    }
+  ],
+  "context": {
+    "schema": 1,
+    "requirements": {
+      "QTE-01": [
+        "plan",
+        "line"
+      ],
+      "QTE-02": [
+        "plan",
+        "shipping"
+      ]
+    },
+    "decisions": [
+      ".planning/phases/01-quote/01-CONTEXT.md"
+    ],
+    "interfaces": [
+      ".planning/PROJECT.md"
+    ]
+  },
+  "spec": {
+    "path": ".planning/REQUIREMENTS.md",
+    "sha256": "REPLACE_WITH_SHA256"
+  },
+  "protectedInputs": [
+    ".planning/PROJECT.md",
+    ".planning/config.json",
+    ".planning/phases/01-quote/01-CONTEXT.md"
+  ],
+  "inputHashes": {
+    ".planning/PROJECT.md": "REPLACE_WITH_SHA256",
+    ".planning/config.json": "REPLACE_WITH_SHA256",
+    ".planning/phases/01-quote/01-CONTEXT.md": "REPLACE_WITH_SHA256"
+  },
+  "limits": {
+    "topLevelCalls": 8,
+    "totalWallSeconds": 7200,
+    "singleWallSeconds": 1800,
+    "repairRounds": 2,
+    "observedRoleCalls": 24,
+    "consecutiveFailures": 3
+  },
+  "transaction": {
+    "sourceRoot": "REPLACE_WITH_ABSOLUTE_PROJECT_ROOT",
+    "baseline": {
+      ".planning/config.json": "REPLACE_WITH_SHA256",
+      ".planning/phases/01-quote/01-CONTEXT.md": "REPLACE_WITH_SHA256",
+      ".planning/PROJECT.md": "REPLACE_WITH_SHA256",
+      ".planning/REQUIREMENTS.md": "REPLACE_WITH_SHA256",
+      ".planning/ROADMAP.md": "REPLACE_WITH_SHA256",
+      ".planning/STATE.md": "REPLACE_WITH_SHA256",
+      ".planning/phases/01-quote/01-CONTEXT.md": "REPLACE_WITH_SHA256",
+      "src/lines.cjs": "REPLACE_WITH_SHA256",
+      "src/quote.cjs": "REPLACE_WITH_SHA256"
+    },
+    "promotePaths": [
+      "src/quote.cjs",
+      "src/lines.cjs"
+    ]
+  },
+  "verification": {
+    "adapter": "node-json",
+    "entry": "src/quote.cjs",
+    "asset": "cases.json",
+    "version": "REPLACE_WITH_NODE_VERSION",
+    "timeoutSeconds": 15,
+    "cases": [
+      "empty-order",
+      "mixed-shipping"
+    ],
+    "assetSha256": "REPLACE_WITH_SHA256"
+  },
+  "acceptance": {
+    "assets": {}
+  },
+  "checkArgs": [],
+  "nativeRuntimePaths": [
+    ".gsd/.gitignore",
+    ".gsd/dispatch-isolation-sentinel.json"
+  ]
+}

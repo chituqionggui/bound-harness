@@ -1,0 +1,28 @@
+name: Bug report
+description: Report an unexpected result using a synthetic example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use the repository’s private vulnerability reporting form for security issues. Redact local paths, credentials, session data and approval evidence.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and platform
+      description: Include BoundHarness, Windows, Node.js, PowerShell, Git and Codex CLI versions as applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use fictional data and share the smallest command or configuration that reproduces the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include the relevant state or a redacted error excerpt.
+    validations:
+      required: true
