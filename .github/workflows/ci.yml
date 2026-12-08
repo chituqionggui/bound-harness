@@ -26,6 +26,13 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Allocate a canonical Windows fixture directory
+        run: |
+          # The runner can expose its temporary directory through an 8.3 alias.
+          $fixtureRoot = node -e 'const fs = require("node:fs"); const os = require("node:os"); const path = require("node:path"); console.log(fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), "bound-harness-")));'
+          if ($LASTEXITCODE -ne 0 -or !$fixtureRoot) { throw 'Could not allocate a test fixture directory' }
+          "TEMP=$fixtureRoot" >> $env:GITHUB_ENV
+          "TMP=$fixtureRoot" >> $env:GITHUB_ENV
       - name: Check syntax, fixtures and vendor integrity
         run: |
           ./tests/Check-Release.ps1
@@ -35,7 +42,7 @@ jobs:
           node --test --test-reporter=tap @suites
       - name: Run process supervision regressions
         run: |
-          $out = Join-Path $env:RUNNER_TEMP 'bound-harness-tests'
+          $out = Join-Path $env:TEMP 'process-supervision'
           pwsh -NoProfile -NonInteractive -File ./tests/process-creation-exclusion.ps1 -OutputRoot $out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pwsh -NoProfile -NonInteractive -File ./tests/process-lifecycle.ps1 -OutputRoot $out
